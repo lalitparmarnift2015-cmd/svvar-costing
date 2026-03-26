@@ -1,0 +1,1172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Svvar Lifestyle Pvt Ltd — Monthly Costing</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f5f2eb;--surface:#ffffff;--surface2:#edeae2;
+  --border:rgba(0,0,0,0.09);--border2:rgba(0,0,0,0.18);
+  --accent:#b8620a;--text:#1a1a18;--muted:#6b6860;
+  --green:#1a7a4a;--red:#c0392b;--radius:10px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--text);font-family:'DM Mono',monospace;min-height:100vh;overflow-x:hidden}
+::selection{background:var(--accent);color:#fff}
+
+/* HEADER */
+header{display:flex;align-items:center;justify-content:space-between;padding:14px 36px;border-bottom:1px solid var(--border);background:rgba(245,242,235,0.97);backdrop-filter:blur(8px);position:sticky;top:0;z-index:200}
+.logo-block{display:flex;flex-direction:column;gap:1px}
+.logo{font-family:'Syne',sans-serif;font-weight:800;font-size:18px;letter-spacing:-0.3px;color:var(--text)}
+.logo span{color:var(--accent)}
+.logo-sub{font-size:9px;color:var(--muted);letter-spacing:2px;text-transform:uppercase}
+.header-right{display:flex;align-items:center;gap:12px}
+.machines-tag{font-size:11px;color:var(--muted);border:1px solid var(--border2);border-radius:30px;padding:4px 12px;letter-spacing:0.4px}
+.badge{background:var(--accent);color:#fff;font-size:9px;font-weight:700;padding:3px 8px;border-radius:30px;letter-spacing:1px;font-family:'Syne',sans-serif}
+
+/* MONTH TABS BAR */
+.tabs-bar{background:var(--surface);border-bottom:1px solid var(--border);padding:0 36px;display:flex;align-items:stretch;gap:0;overflow-x:auto;position:sticky;top:57px;z-index:190}
+.tabs-bar::-webkit-scrollbar{height:3px}
+.tabs-bar::-webkit-scrollbar-track{background:transparent}
+.tabs-bar::-webkit-scrollbar-thumb{background:var(--border2);border-radius:3px}
+.tab-btn{display:flex;align-items:center;gap:6px;padding:10px 16px;font-family:'DM Mono',monospace;font-size:11px;color:var(--muted);background:none;border:none;border-bottom:2px solid transparent;cursor:pointer;white-space:nowrap;transition:all .15s;flex-shrink:0}
+.tab-btn:hover{color:var(--text);background:var(--surface2)}
+.tab-btn.active{color:var(--accent);border-bottom-color:var(--accent);font-weight:500}
+.tab-btn .tab-close{font-size:13px;color:#ccc;line-height:1;padding:0 2px;margin-left:2px;transition:color .1s}
+.tab-btn .tab-close:hover{color:var(--red)}
+.tab-add{padding:10px 14px;font-size:18px;color:var(--muted);background:none;border:none;cursor:pointer;border-bottom:2px solid transparent;transition:all .15s;flex-shrink:0}
+.tab-add:hover{color:var(--accent);background:var(--surface2)}
+
+/* HERO */
+.hero{padding:32px 36px 26px;background:radial-gradient(ellipse 60% 60% at 50% -10%,rgba(184,98,10,0.07) 0%,transparent 70%);border-bottom:1px solid var(--border)}
+.hero-inner{max-width:980px;margin:0 auto}
+.hero h1{font-family:'Syne',sans-serif;font-size:clamp(22px,3.5vw,40px);font-weight:800;line-height:1.1;letter-spacing:-0.8px;margin-bottom:6px}
+.hero h1 em{color:var(--accent);font-style:normal}
+.hero p{color:var(--muted);font-size:12px;margin-bottom:20px}
+.meta-grid{display:flex;gap:12px;flex-wrap:wrap;align-items:flex-end}
+.meta-field{display:flex;flex-direction:column;gap:4px}
+.meta-field label{font-size:10px;color:var(--muted);letter-spacing:1px;text-transform:uppercase}
+.meta-input{background:var(--surface);border:1px solid var(--border2);border-radius:8px;padding:8px 13px;font-family:'DM Mono',monospace;font-size:13px;color:var(--text);outline:none;transition:border .2s}
+.meta-input:focus{border-color:var(--accent)}
+.meta-input::placeholder{color:#ccc}
+
+/* MAIN */
+main{max-width:980px;margin:0 auto;padding:20px 36px 80px}
+
+/* SECTION CARDS */
+.cost-section{background:var(--surface);border:1px solid var(--border);border-radius:14px;margin-bottom:14px;overflow:hidden;box-shadow:0 1px 4px rgba(0,0,0,0.04)}
+.sec-header{display:flex;align-items:center;justify-content:space-between;padding:12px 18px;border-bottom:1px solid var(--border);cursor:pointer;user-select:none;background:var(--surface2)}
+.sec-num{width:24px;height:24px;border-radius:50%;background:var(--accent);color:#fff;font-family:'Syne',sans-serif;font-weight:700;font-size:11px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.sec-title{font-family:'Syne',sans-serif;font-weight:600;font-size:13px;margin-left:10px;flex:1}
+.sec-total{font-size:12px;color:var(--muted)}
+.sec-total strong{color:var(--accent);font-family:'Syne',sans-serif}
+.chevron{color:var(--muted);font-size:14px;transition:transform .25s;line-height:1}
+.sec-body{background:var(--surface)}
+.dept-block{border-bottom:1px solid var(--border)}
+.dept-block:last-child{border-bottom:none}
+.dept-title-row{display:flex;align-items:center;justify-content:space-between;padding:8px 18px 5px;background:rgba(184,98,10,0.03)}
+.dept-dot{width:8px;height:8px;border-radius:50%;flex-shrink:0;margin-right:8px}
+.dept-name{font-family:'Syne',sans-serif;font-size:12px;font-weight:600}
+.dept-sub{font-size:11px;color:var(--muted)}
+.dept-sub strong{color:var(--accent)}
+.dept-table-wrap{padding:4px 18px 10px}
+.sec-inner-pad{padding:10px 18px 14px}
+
+/* TABLE */
+.cost-table{width:100%;border-collapse:collapse;font-size:12px}
+.cost-table th{text-align:left;color:var(--muted);font-weight:400;padding:0 0 7px;border-bottom:1px solid var(--border);letter-spacing:0.5px;text-transform:uppercase;font-size:10px}
+.cost-table th:last-child,.cost-table td:last-child{text-align:right}
+.cost-table td{padding:6px 0;border-bottom:1px solid var(--border);vertical-align:middle}
+.cost-table tbody tr:last-child td{border-bottom:none}
+.tbl-input{background:var(--surface2);border:1px solid transparent;border-radius:6px;padding:5px 8px;font-family:'DM Mono',monospace;font-size:12px;color:var(--text);outline:none;width:100%;transition:border .15s}
+.tbl-input:focus{border-color:var(--accent)}
+.tbl-input::placeholder{color:#ccc}
+.tbl-input.num{text-align:right}
+.amt-cell{color:var(--accent);font-weight:600;font-size:12px;white-space:nowrap}
+.del-btn{background:none;border:none;color:#ccc;cursor:pointer;font-size:17px;padding:0 3px;line-height:1;transition:color .15s}
+.del-btn:hover{color:var(--red)}
+.add-btn{margin-top:8px;background:none;border:1px dashed var(--border2);border-radius:7px;padding:5px 14px;font-size:11px;color:var(--muted);cursor:pointer;font-family:'DM Mono',monospace;letter-spacing:0.4px;transition:all .15s}
+.add-btn:hover{border-color:var(--accent);color:var(--accent);background:rgba(184,98,10,0.04)}
+
+/* SUMMARY */
+.summary-wrap{background:linear-gradient(135deg,rgba(184,98,10,0.06),rgba(184,98,10,0.02));border:1px solid rgba(184,98,10,0.22);border-radius:14px;padding:22px;margin-top:8px}
+.summary-wrap h2{font-family:'Syne',sans-serif;font-size:15px;font-weight:700;margin-bottom:14px}
+.sum-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:9px;margin-bottom:14px}
+.sum-card{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:10px 12px;box-shadow:0 1px 3px rgba(0,0,0,0.03)}
+.sum-card .label{font-size:10px;color:var(--muted);letter-spacing:0.8px;text-transform:uppercase;margin-bottom:4px}
+.sum-card .value{font-family:'Syne',sans-serif;font-size:14px;font-weight:600}
+.salary-dept-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:12px}
+.sdept-card{background:var(--surface2);border-radius:8px;padding:9px 12px;border-left:3px solid}
+.sdept-card .label{font-size:9px;color:var(--muted);text-transform:uppercase;letter-spacing:0.8px;margin-bottom:3px}
+.sdept-card .value{font-family:'Syne',sans-serif;font-size:13px;font-weight:700}
+.flabel{font-size:10px;color:var(--muted);letter-spacing:1px;text-transform:uppercase;margin-bottom:6px}
+.prod-analysis{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:16px;margin-bottom:14px;box-shadow:0 1px 3px rgba(0,0,0,0.03)}
+.prod-analysis h3{font-family:'Syne',sans-serif;font-size:12px;font-weight:700;margin-bottom:12px;display:flex;align-items:center;gap:8px}
+.prod-inputs-row{display:grid;grid-template-columns:1fr 1fr 1fr;gap:11px;margin-bottom:14px}
+.prod-field{display:flex;flex-direction:column;gap:4px}
+.prod-field label{font-size:10px;color:var(--muted);letter-spacing:1px;text-transform:uppercase}
+.prod-input{background:var(--surface2);border:1px solid var(--border2);border-radius:8px;padding:8px 11px;font-family:'DM Mono',monospace;font-size:14px;font-weight:500;color:var(--text);outline:none;width:100%;text-align:right;transition:border .2s}
+.prod-input:focus{border-color:var(--accent)}
+.prod-input.rate-in{border-color:rgba(26,122,74,0.35)}
+.prod-input.rate-in:focus{border-color:var(--green)}
+.pl-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-bottom:12px}
+.pl-card{border-radius:10px;padding:12px 14px;border:1px solid}
+.pl-card .label{font-size:9px;text-transform:uppercase;letter-spacing:0.8px;margin-bottom:4px}
+.pl-card .val{font-family:'Syne',sans-serif;font-size:16px;font-weight:700}
+.pl-card .sub{font-size:10px;margin-top:3px}
+.pl-neutral{background:#f0f4ff;border-color:#c5d4f5;color:#1a3a7a}
+.pl-profit{background:#edfaf3;border-color:#a3dfbf;color:#1a7a4a}
+.pl-loss{background:#fdf0f0;border-color:#f0b8b8;color:#c0392b}
+.cpp-card{display:flex;justify-content:space-between;align-items:center;background:var(--surface);border:1px solid rgba(184,98,10,0.28);border-radius:10px;padding:15px 20px;flex-wrap:wrap;gap:12px;box-shadow:0 1px 3px rgba(0,0,0,0.03)}
+.cpp-value{font-family:'Syne',sans-serif;font-size:30px;font-weight:800;color:var(--green);letter-spacing:-1px}
+.total-value{font-family:'Syne',sans-serif;font-size:17px;font-weight:700;color:var(--accent)}
+.pl-full{border-radius:12px;padding:15px;border:2px solid;margin-bottom:0}
+.pl-full.profit{border-color:#a3dfbf;background:#edfaf3}
+.pl-full.loss{border-color:#f0b8b8;background:#fdf0f0}
+.pl-full.even{border-color:#c5d4f5;background:#f0f4ff}
+.pl-badge{display:inline-block;font-family:'Syne',sans-serif;font-size:10px;font-weight:700;padding:3px 12px;border-radius:30px;letter-spacing:0.5px;margin-bottom:8px}
+.pl-full.profit .pl-badge{background:#1a7a4a;color:#fff}
+.pl-full.loss .pl-badge{background:#c0392b;color:#fff}
+.pl-full.even .pl-badge{background:#1a3a7a;color:#fff}
+.pl-big{font-family:'Syne',sans-serif;font-size:24px;font-weight:800;letter-spacing:-0.5px;line-height:1}
+.pl-full.profit .pl-big{color:#1a7a4a}
+.pl-full.loss .pl-big{color:#c0392b}
+.pl-full.even .pl-big{color:#1a3a7a}
+.pl-detail{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.pl-detail-item .dl{font-size:9px;text-transform:uppercase;letter-spacing:0.8px;color:var(--muted);margin-bottom:2px}
+.pl-detail-item .dv{font-family:'Syne',sans-serif;font-size:12px;font-weight:600}
+
+/* ACTIONS */
+.actions{display:flex;gap:10px;margin-top:16px;flex-wrap:wrap}
+.btn-save{background:var(--green);color:#fff;border:none;border-radius:8px;padding:10px 20px;font-family:'Syne',sans-serif;font-weight:700;font-size:12px;cursor:pointer;display:flex;align-items:center;gap:7px;transition:opacity .15s}
+.btn-save:hover{opacity:0.85}
+.btn-print{background:var(--accent);color:#fff;border:none;border-radius:8px;padding:10px 20px;font-family:'Syne',sans-serif;font-weight:700;font-size:12px;cursor:pointer;display:flex;align-items:center;gap:7px;transition:opacity .15s}
+.btn-print:hover{opacity:0.85}
+.btn-reset{background:none;color:var(--muted);border:1px solid var(--border2);border-radius:8px;padding:10px 20px;font-family:'Syne',sans-serif;font-weight:600;font-size:12px;cursor:pointer;transition:all .15s}
+.btn-reset:hover{color:var(--red);border-color:var(--red)}
+
+/* HISTORY TAB CONTENT */
+.history-section{padding:20px 0}
+.history-section h2{font-family:'Syne',sans-serif;font-size:15px;font-weight:700;margin-bottom:14px}
+.history-table-wrap{background:var(--surface);border:1px solid var(--border);border-radius:12px;overflow:hidden;box-shadow:0 1px 4px rgba(0,0,0,0.04)}
+.history-table{width:100%;border-collapse:collapse;font-size:12px}
+.history-table th{text-align:left;color:var(--muted);font-weight:500;padding:10px 14px;border-bottom:1px solid var(--border);background:var(--surface2);font-size:10px;text-transform:uppercase;letter-spacing:0.6px}
+.history-table td{padding:10px 14px;border-bottom:1px solid var(--border);vertical-align:middle}
+.history-table tbody tr:last-child td{border-bottom:none}
+.history-table tbody tr:hover{background:rgba(184,98,10,0.025)}
+.ht-month{font-family:'Syne',sans-serif;font-weight:600;font-size:12px}
+.ht-lot{font-size:11px;color:var(--muted)}
+.pl-pill{display:inline-block;font-size:9px;font-weight:700;padding:2px 10px;border-radius:20px;font-family:'Syne',sans-serif;letter-spacing:0.5px}
+.pl-pill.profit{background:#edfaf3;color:#1a7a4a;border:1px solid #a3dfbf}
+.pl-pill.loss{background:#fdf0f0;color:#c0392b;border:1px solid #f0b8b8}
+.pl-pill.even{background:#f0f4ff;color:#1a3a7a;border:1px solid #c5d4f5}
+.history-actions{display:flex;gap:6px}
+.hbtn{background:none;border:1px solid var(--border2);border-radius:6px;padding:4px 10px;font-size:10px;cursor:pointer;font-family:'DM Mono',monospace;color:var(--muted);transition:all .12s}
+.hbtn:hover{border-color:var(--accent);color:var(--accent)}
+.hbtn.del:hover{border-color:var(--red);color:var(--red)}
+.no-history{text-align:center;padding:40px 20px;color:var(--muted);font-size:13px}
+
+/* SAVE TOAST */
+.toast{position:fixed;bottom:24px;right:24px;background:#1a1a18;color:#fff;font-family:'Syne',sans-serif;font-size:12px;font-weight:600;padding:10px 20px;border-radius:8px;z-index:9999;opacity:0;transition:opacity .3s;pointer-events:none}
+.toast.show{opacity:1}
+
+@media(max-width:700px){
+  header,main,.hero,#screenUI .tabs-bar{padding-left:14px;padding-right:14px}
+  .hero{padding-top:22px}
+  .prod-inputs-row,.salary-dept-grid{grid-template-columns:1fr 1fr}
+  .pl-grid{grid-template-columns:1fr 1fr}
+}
+
+/* ===== PRINT ===== */
+#printBill{display:none}
+@media print{
+  #screenUI{display:none!important}
+  #printBill{display:block!important}
+  @page{size:A4;margin:10mm 13mm}
+  body{background:#fff!important;color:#111!important;font-family:'DM Mono',monospace;font-size:10.5px}
+  .bill{width:100%}
+  .bh{display:flex;justify-content:space-between;align-items:flex-start;padding-bottom:9px;border-bottom:3px solid #111;margin-bottom:11px}
+  .bh-logo{font-family:'Syne',sans-serif;font-size:20px;font-weight:800;letter-spacing:-0.3px;line-height:1.2}
+  .bh-logo span{color:#b8620a}
+  .bh-logo small{display:block;font-size:8px;font-weight:400;color:#999;letter-spacing:2px;margin-top:1px;font-family:'DM Mono',monospace;text-transform:uppercase}
+  .bh-right{text-align:right}
+  .bh-title{font-family:'Syne',sans-serif;font-size:15px;font-weight:800;text-transform:uppercase;letter-spacing:1px}
+  .bh-sub{font-size:8px;color:#999;margin-top:3px}
+  .bmeta{display:grid;grid-template-columns:repeat(4,1fr);border:1.5px solid #111;border-radius:4px;overflow:hidden;margin-bottom:12px}
+  .bmeta-cell{padding:6px 10px;border-right:1px solid #ddd}
+  .bmeta-cell:last-child{border-right:none}
+  .bmeta-cell .ml{font-size:7px;color:#999;text-transform:uppercase;letter-spacing:1px;margin-bottom:2px}
+  .bmeta-cell .mv{font-family:'Syne',sans-serif;font-size:11px;font-weight:700;color:#111}
+  .psec{margin-bottom:10px;break-inside:avoid}
+  .psec-hd{display:flex;justify-content:space-between;align-items:center;background:#111;color:#fff;padding:4px 9px;font-family:'Syne',sans-serif;font-size:9px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase}
+  .psec-hd em{color:#f0c94d;font-style:normal}
+  .psec-sub-hd{display:flex;justify-content:space-between;align-items:center;padding:4px 9px;font-family:'Syne',sans-serif;font-size:8.5px;font-weight:600;letter-spacing:0.8px;border-left:3px solid;background:#f7f5f0}
+  .ptbl{width:100%;border-collapse:collapse;font-size:9.5px}
+  .ptbl th{text-align:left;font-size:8px;text-transform:uppercase;letter-spacing:0.5px;color:#888;padding:4px 7px;border-bottom:1px solid #ddd;background:#fafafa;font-weight:500}
+  .ptbl th:last-child,.ptbl td:last-child{text-align:right}
+  .ptbl td{padding:4px 7px;border-bottom:1px solid #eee;color:#222}
+  .ptbl tbody tr:last-child td{border-bottom:none}
+  .ptbl tfoot td{font-weight:700;font-family:'Syne',sans-serif;font-size:9.5px;padding:4px 7px;border-top:1.5px solid #111;background:#f5f3ee}
+  .ptbl tfoot td:last-child{color:#b8620a}
+  .psum{border:2px solid #111;border-radius:4px;overflow:hidden;margin-top:10px;break-inside:avoid}
+  .psum-hd{background:#111;color:#f0c94d;font-family:'Syne',sans-serif;font-weight:800;font-size:9.5px;text-transform:uppercase;letter-spacing:1px;padding:5px 10px}
+  .psum-salary-grid{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:1px solid #ddd}
+  .psum-grid{display:grid;grid-template-columns:repeat(3,1fr)}
+  .psum-cell{padding:7px 10px;border-right:1px solid #ddd;border-bottom:1px solid #ddd}
+  .psum-cell:nth-child(3n){border-right:none}
+  .psum-cell.last-row{border-bottom:none}
+  .psum-cell .sl{font-size:7px;color:#999;text-transform:uppercase;letter-spacing:0.8px;margin-bottom:2px}
+  .psum-cell .sv{font-family:'Syne',sans-serif;font-size:12px;font-weight:700}
+  .psum-salary-cell{padding:6px 10px;border-right:1px solid #ddd}
+  .psum-salary-cell:last-child{border-right:none}
+  .psum-salary-cell .sl{font-size:7px;color:#999;text-transform:uppercase;letter-spacing:0.8px;margin-bottom:2px}
+  .psum-salary-cell .sv{font-family:'Syne',sans-serif;font-size:11px;font-weight:700}
+  .pcpp{display:flex;justify-content:space-between;align-items:center;padding:10px 12px;background:#fff8e6;border-top:1.5px solid #e5c96a}
+  .pcpp-label{font-size:7px;text-transform:uppercase;letter-spacing:1px;color:#999;margin-bottom:2px}
+  .pcpp-val{font-family:'Syne',sans-serif;font-size:24px;font-weight:800;color:#1a7040;letter-spacing:-1px}
+  .pcpp-right{text-align:right}
+  .pcpp-total{font-family:'Syne',sans-serif;font-size:15px;font-weight:800;color:#b8620a}
+  .pcpp-pcs{font-family:'Syne',sans-serif;font-size:11px;font-weight:600;color:#555;margin-top:2px}
+  .ppl{border:2px solid;border-radius:4px;padding:9px 11px;margin-top:9px;break-inside:avoid}
+  .ppl.profit{border-color:#a3dfbf;background:#edfaf3}
+  .ppl.loss{border-color:#f0b8b8;background:#fdf0f0}
+  .ppl.even{border-color:#c5d4f5;background:#f0f4ff}
+  .ppl-hd{display:flex;justify-content:space-between;align-items:center;margin-bottom:7px}
+  .ppl-badge{font-family:'Syne',sans-serif;font-size:9.5px;font-weight:700;padding:2px 9px;border-radius:20px}
+  .ppl.profit .ppl-badge{background:#1a7a4a;color:#fff}
+  .ppl.loss .ppl-badge{background:#c0392b;color:#fff}
+  .ppl.even .ppl-badge{background:#1a3a7a;color:#fff}
+  .ppl-big{font-family:'Syne',sans-serif;font-size:18px;font-weight:800;letter-spacing:-0.5px}
+  .ppl.profit .ppl-big{color:#1a7a4a}
+  .ppl.loss .ppl-big{color:#c0392b}
+  .ppl.even .ppl-big{color:#1a3a7a}
+  .ppl-row{display:grid;grid-template-columns:repeat(4,1fr);gap:5px}
+  .ppl-item .dl{font-size:7px;text-transform:uppercase;letter-spacing:0.8px;color:#777;margin-bottom:2px}
+  .ppl-item .dv{font-family:'Syne',sans-serif;font-size:10.5px;font-weight:600}
+  .pfooter{margin-top:12px;padding-top:7px;border-top:1px solid #ddd;display:flex;justify-content:space-between;align-items:flex-end;font-size:8px;color:#aaa}
+  .psig{width:110px;border-top:1px solid #bbb;padding-top:3px;text-align:center;font-size:7.5px;color:#aaa;margin-top:24px}
+  .psigs{display:flex;gap:28px}
+}
+</style>
+</head>
+<body>
+
+<div id="screenUI">
+
+<header>
+  <div class="logo-block">
+    <div class="logo">Svvar <span>Lifestyle</span> Pvt Ltd</div>
+    <div class="logo-sub">Stitching Unit Costing System</div>
+  </div>
+  <div class="header-right">
+    <span class="machines-tag">100 Machines</span>
+    <span class="badge">v4</span>
+  </div>
+</header>
+
+<!-- MONTH TABS -->
+<div class="tabs-bar" id="tabsBar">
+  <!-- tabs injected by JS -->
+  <button class="tab-add" onclick="addNewMonth()" title="Add new month">＋</button>
+</div>
+
+<div class="hero">
+  <div class="hero-inner">
+    <h1>Monthly <em>Lot-Wise</em> Costing Report</h1>
+    <p>Svvar Lifestyle Pvt Ltd &nbsp;·&nbsp; Department salary &nbsp;·&nbsp; Target vs Actual &nbsp;·&nbsp; Profit &amp; Loss &nbsp;·&nbsp; Monthly history</p>
+    <div class="meta-grid">
+      <div class="meta-field">
+        <label>Month</label>
+        <input class="meta-input" id="monthName" placeholder="e.g. April 2025" style="width:150px" oninput="markDirty()">
+      </div>
+      <div class="meta-field">
+        <label>Lot No.</label>
+        <input class="meta-input" id="lotNo" placeholder="e.g. LOT-07" style="width:120px" oninput="markDirty()">
+      </div>
+    </div>
+  </div>
+</div>
+
+<main id="entryMain">
+
+  <!-- SECTION 1: STAFF SALARY -->
+  <div class="cost-section">
+    <div class="sec-header" onclick="toggle(this)">
+      <div class="sec-num">1</div>
+      <span class="sec-title">Staff Salary</span>
+      <span class="sec-total">₹<strong id="t1">0</strong></span>
+      <span class="chevron">▾</span>
+    </div>
+    <div class="sec-body">
+      <div class="dept-block">
+        <div class="dept-title-row">
+          <div style="display:flex;align-items:center"><div class="dept-dot" style="background:#3b6fd4"></div><span class="dept-name">Cutting Staff</span></div>
+          <span class="dept-sub">₹<strong id="ds-cut">0</strong></span>
+        </div>
+        <div class="dept-table-wrap">
+          <table class="cost-table"><thead><tr><th>Name / Role</th><th style="width:65px">Count</th><th style="width:120px">Per Person (₹)</th><th style="width:100px">Amount (₹)</th><th style="width:22px"></th></tr></thead><tbody id="b-cut"></tbody></table>
+          <button class="add-btn" onclick="addSalRow('cut')">+ Add Cutting Staff</button>
+        </div>
+      </div>
+      <div class="dept-block">
+        <div class="dept-title-row">
+          <div style="display:flex;align-items:center"><div class="dept-dot" style="background:#8b5cf6"></div><span class="dept-name">Admin Staff</span></div>
+          <span class="dept-sub">₹<strong id="ds-adm">0</strong></span>
+        </div>
+        <div class="dept-table-wrap">
+          <table class="cost-table"><thead><tr><th>Name / Role</th><th style="width:65px">Count</th><th style="width:120px">Per Person (₹)</th><th style="width:100px">Amount (₹)</th><th style="width:22px"></th></tr></thead><tbody id="b-adm"></tbody></table>
+          <button class="add-btn" onclick="addSalRow('adm')">+ Add Admin Staff</button>
+        </div>
+      </div>
+      <div class="dept-block">
+        <div class="dept-title-row">
+          <div style="display:flex;align-items:center"><div class="dept-dot" style="background:#b8620a"></div><span class="dept-name">Stitching Staff</span></div>
+          <span class="dept-sub">₹<strong id="ds-stc">0</strong></span>
+        </div>
+        <div class="dept-table-wrap">
+          <table class="cost-table"><thead><tr><th>Name / Role</th><th style="width:65px">Count</th><th style="width:120px">Per Person (₹)</th><th style="width:100px">Amount (₹)</th><th style="width:22px"></th></tr></thead><tbody id="b-stc"></tbody></table>
+          <button class="add-btn" onclick="addSalRow('stc')">+ Add Stitching Staff</button>
+        </div>
+      </div>
+      <div class="dept-block">
+        <div class="dept-title-row">
+          <div style="display:flex;align-items:center"><div class="dept-dot" style="background:#1a7a4a"></div><span class="dept-name">Packing Staff</span></div>
+          <span class="dept-sub">₹<strong id="ds-pak">0</strong></span>
+        </div>
+        <div class="dept-table-wrap">
+          <table class="cost-table"><thead><tr><th>Name / Role</th><th style="width:65px">Count</th><th style="width:120px">Per Person (₹)</th><th style="width:100px">Amount (₹)</th><th style="width:22px"></th></tr></thead><tbody id="b-pak"></tbody></table>
+          <button class="add-btn" onclick="addSalRow('pak')">+ Add Packing Staff</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION 2: RENT -->
+  <div class="cost-section">
+    <div class="sec-header" onclick="toggle(this)">
+      <div class="sec-num">2</div>
+      <span class="sec-title">Rent</span>
+      <span class="sec-total">₹<strong id="t2">0</strong></span>
+      <span class="chevron">▾</span>
+    </div>
+    <div class="sec-body sec-inner-pad">
+      <table class="cost-table"><thead><tr><th>Description</th><th style="width:155px">Amount (₹)</th><th style="width:22px"></th></tr></thead><tbody id="b2"></tbody></table>
+      <button class="add-btn" onclick="addSimpleRow(2)">+ Add Rent Entry</button>
+    </div>
+  </div>
+
+  <!-- SECTION 3: ELECTRICITY -->
+  <div class="cost-section">
+    <div class="sec-header" onclick="toggle(this)">
+      <div class="sec-num">3</div>
+      <span class="sec-title">Electricity Bill</span>
+      <span class="sec-total">₹<strong id="t3">0</strong></span>
+      <span class="chevron">▾</span>
+    </div>
+    <div class="sec-body sec-inner-pad">
+      <table class="cost-table"><thead><tr><th>Description</th><th style="width:155px">Amount (₹)</th><th style="width:22px"></th></tr></thead><tbody id="b3"></tbody></table>
+      <button class="add-btn" onclick="addSimpleRow(3)">+ Add Electricity Entry</button>
+    </div>
+  </div>
+
+  <!-- SECTION 4: OTHER -->
+  <div class="cost-section">
+    <div class="sec-header" onclick="toggle(this)">
+      <div class="sec-num">4</div>
+      <span class="sec-title">Other Expenses</span>
+      <span class="sec-total">₹<strong id="t4">0</strong></span>
+      <span class="chevron">▾</span>
+    </div>
+    <div class="sec-body sec-inner-pad">
+      <table class="cost-table"><thead><tr><th>Description</th><th style="width:155px">Amount (₹)</th><th style="width:22px"></th></tr></thead><tbody id="b4"></tbody></table>
+      <button class="add-btn" onclick="addSimpleRow(4)">+ Add Expense</button>
+    </div>
+  </div>
+
+  <!-- SECTION 5: TRIMS -->
+  <div class="cost-section">
+    <div class="sec-header" onclick="toggle(this)">
+      <div class="sec-num">5</div>
+      <span class="sec-title">Trims / Materials</span>
+      <span class="sec-total">₹<strong id="t5">0</strong></span>
+      <span class="chevron">▾</span>
+    </div>
+    <div class="sec-body sec-inner-pad">
+      <table class="cost-table"><thead><tr><th>Item Name</th><th style="width:60px">Qty</th><th style="width:110px">Rate (₹)</th><th style="width:100px">Amount (₹)</th><th style="width:22px"></th></tr></thead><tbody id="b5"></tbody></table>
+      <button class="add-btn" onclick="addTrimsRow()">+ Add Trim Item</button>
+    </div>
+  </div>
+
+  <!-- SUMMARY + P&L -->
+  <div class="summary-wrap">
+    <h2>Cost Summary &amp; Production Analysis</h2>
+
+    <div style="margin-bottom:12px">
+      <div class="flabel" style="margin-bottom:7px">Salary by Department</div>
+      <div class="salary-dept-grid">
+        <div class="sdept-card" style="border-color:#3b6fd4"><div class="label">Cutting</div><div class="value" style="color:#3b6fd4" id="sc-cut">₹0</div></div>
+        <div class="sdept-card" style="border-color:#8b5cf6"><div class="label">Admin</div><div class="value" style="color:#8b5cf6" id="sc-adm">₹0</div></div>
+        <div class="sdept-card" style="border-color:#b8620a"><div class="label">Stitching</div><div class="value" style="color:#b8620a" id="sc-stc">₹0</div></div>
+        <div class="sdept-card" style="border-color:#1a7a4a"><div class="label">Packing</div><div class="value" style="color:#1a7a4a" id="sc-pak">₹0</div></div>
+      </div>
+    </div>
+
+    <div class="sum-grid">
+      <div class="sum-card"><div class="label">Total Salary</div><div class="value" id="s1">₹0</div></div>
+      <div class="sum-card"><div class="label">Rent</div><div class="value" id="s2">₹0</div></div>
+      <div class="sum-card"><div class="label">Electricity</div><div class="value" id="s3">₹0</div></div>
+      <div class="sum-card"><div class="label">Other</div><div class="value" id="s4">₹0</div></div>
+      <div class="sum-card"><div class="label">Trims</div><div class="value" id="s5">₹0</div></div>
+      <div class="sum-card" style="border-color:rgba(184,98,10,0.35)"><div class="label">Total Cost</div><div class="value" id="sTotal" style="color:var(--accent)">₹0</div></div>
+    </div>
+
+    <div class="prod-analysis">
+      <h3>
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+        Target vs Actual Production — Profit &amp; Loss
+      </h3>
+      <div class="prod-inputs-row">
+        <div class="prod-field"><label>Target Pieces (Planned)</label><input class="prod-input" id="targetPcs" type="number" min="0" placeholder="e.g. 50000" oninput="recalc();markDirty()"></div>
+        <div class="prod-field"><label>Actual Pieces (Produced)</label><input class="prod-input" id="actualPcs" type="number" min="0" placeholder="e.g. 45000" oninput="recalc();markDirty()"></div>
+        <div class="prod-field"><label>Selling Rate / Piece (₹)</label><input class="prod-input rate-in" id="ratePerPcs" type="number" min="0" placeholder="e.g. 120" oninput="recalc();markDirty()"></div>
+      </div>
+      <div class="pl-grid">
+        <div class="pl-card pl-neutral" id="plc-diff"><div class="label">Piece Difference</div><div class="val" id="pl-diff">—</div><div class="sub" id="pl-diff-sub">Target − Actual</div></div>
+        <div class="pl-card pl-neutral" id="plc-revenue"><div class="label">Actual Revenue</div><div class="val" id="pl-revenue">—</div><div class="sub">Actual × Rate</div></div>
+        <div class="pl-card pl-neutral" id="plc-targetrev"><div class="label">Target Revenue</div><div class="val" id="pl-targetrev">—</div><div class="sub">Target × Rate</div></div>
+      </div>
+      <div class="pl-full even" id="pl-result-box">
+        <div class="pl-badge" id="pl-badge">Awaiting Data</div>
+        <div class="pl-big" id="pl-big">—</div>
+        <div style="font-size:11px;color:var(--muted);margin-top:4px" id="pl-desc">Enter target pieces, actual pieces and selling rate above</div>
+        <div class="pl-detail">
+          <div class="pl-detail-item"><div class="dl">Total Cost</div><div class="dv" id="pld-cost">₹0</div></div>
+          <div class="pl-detail-item"><div class="dl">Actual Revenue</div><div class="dv" id="pld-rev">—</div></div>
+          <div class="pl-detail-item"><div class="dl">Cost Per Piece</div><div class="dv" id="pld-cpp">—</div></div>
+          <div class="pl-detail-item"><div class="dl">Lost / Gained Value</div><div class="dv" id="pld-lost">—</div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="cpp-card" style="margin-top:12px">
+      <div><div class="flabel">Cost Per Piece</div><div class="cpp-value" id="cpp">—</div></div>
+      <div style="text-align:center"><div style="font-size:11px;color:var(--muted)" id="cppFormula">Total Cost ÷ Actual Pieces</div></div>
+      <div style="text-align:right"><div class="flabel">Actual Pieces</div><div class="total-value" id="dispPcs">—</div></div>
+    </div>
+
+    <div class="actions">
+      <button class="btn-save" onclick="saveCurrentMonth()">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
+        Save This Month
+      </button>
+      <button class="btn-print" onclick="doPrint()">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+        Print Monthly Bill
+      </button>
+      <button class="btn-reset" onclick="resetForm()">↺ Reset Form</button>
+    </div>
+  </div>
+
+</main>
+
+<!-- HISTORY VIEW (hidden until History tab clicked) -->
+<main id="historyMain" style="display:none">
+  <div class="history-section">
+    <h2>All Saved Monthly Reports</h2>
+    <div class="history-table-wrap">
+      <table class="history-table">
+        <thead><tr>
+          <th>Month</th><th>Lot No.</th>
+          <th>Total Salary</th><th>Total Cost</th>
+          <th>Target Pcs</th><th>Actual Pcs</th>
+          <th>Cost/Pc</th><th>P&amp;L</th>
+          <th>Actions</th>
+        </tr></thead>
+        <tbody id="historyBody"></tbody>
+      </table>
+      <div id="noHistory" class="no-history" style="display:none">No saved months yet. Fill in the entry form and click "Save This Month".</div>
+    </div>
+  </div>
+</main>
+
+</div><!-- end screenUI -->
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<!-- PRINT BILL -->
+<div id="printBill">
+<div class="bill">
+  <div class="bh">
+    <div><div class="bh-logo">Svvar <span>Lifestyle</span> Pvt Ltd<small>Stitching Unit Costing System — 100 Machines</small></div></div>
+    <div class="bh-right"><div class="bh-title">Monthly Cost Report</div><div class="bh-sub" id="pb-generated"></div></div>
+  </div>
+  <div class="bmeta">
+    <div class="bmeta-cell"><div class="ml">Company</div><div class="mv">Svvar Lifestyle Pvt Ltd</div></div>
+    <div class="bmeta-cell"><div class="ml">Month</div><div class="mv" id="pb-month">—</div></div>
+    <div class="bmeta-cell"><div class="ml">Lot Number</div><div class="mv" id="pb-lot">—</div></div>
+    <div class="bmeta-cell"><div class="ml">Machines</div><div class="mv">100</div></div>
+  </div>
+  <div class="psec">
+    <div class="psec-hd">1 — Staff Salary <em id="pb-t1"></em></div>
+    <div class="psec-sub-hd" style="border-color:#3b6fd4;color:#3b6fd4">Cutting Staff <span id="pb-ds-cut" style="font-size:8.5px"></span></div>
+    <table class="ptbl"><thead><tr><th>Name / Role</th><th style="width:48px;text-align:right">Count</th><th style="width:95px;text-align:right">Per Person (₹)</th><th style="width:88px;text-align:right">Amount (₹)</th></tr></thead><tbody id="pb-b-cut"></tbody></table>
+    <div class="psec-sub-hd" style="border-color:#8b5cf6;color:#8b5cf6;margin-top:3px">Admin Staff <span id="pb-ds-adm" style="font-size:8.5px"></span></div>
+    <table class="ptbl"><thead><tr><th>Name / Role</th><th style="width:48px;text-align:right">Count</th><th style="width:95px;text-align:right">Per Person (₹)</th><th style="width:88px;text-align:right">Amount (₹)</th></tr></thead><tbody id="pb-b-adm"></tbody></table>
+    <div class="psec-sub-hd" style="border-color:#b8620a;color:#b8620a;margin-top:3px">Stitching Staff <span id="pb-ds-stc" style="font-size:8.5px"></span></div>
+    <table class="ptbl"><thead><tr><th>Name / Role</th><th style="width:48px;text-align:right">Count</th><th style="width:95px;text-align:right">Per Person (₹)</th><th style="width:88px;text-align:right">Amount (₹)</th></tr></thead><tbody id="pb-b-stc"></tbody></table>
+    <div class="psec-sub-hd" style="border-color:#1a7a4a;color:#1a7a4a;margin-top:3px">Packing Staff <span id="pb-ds-pak" style="font-size:8.5px"></span></div>
+    <table class="ptbl"><thead><tr><th>Name / Role</th><th style="width:48px;text-align:right">Count</th><th style="width:95px;text-align:right">Per Person (₹)</th><th style="width:88px;text-align:right">Amount (₹)</th></tr></thead><tbody id="pb-b-pak"></tbody></table>
+    <table class="ptbl"><tfoot><tr><td colspan="3" style="text-align:right">Total Staff Salary</td><td id="pb-f1">₹0</td></tr></tfoot></table>
+  </div>
+  <div class="psec">
+    <div class="psec-hd">2 — Rent <em id="pb-t2"></em></div>
+    <table class="ptbl"><thead><tr><th>Description</th><th style="width:115px;text-align:right">Amount (₹)</th></tr></thead><tbody id="pb-b2"></tbody><tfoot><tr><td style="text-align:right">Subtotal — Rent</td><td id="pb-f2">₹0</td></tr></tfoot></table>
+  </div>
+  <div class="psec">
+    <div class="psec-hd">3 — Electricity <em id="pb-t3"></em></div>
+    <table class="ptbl"><thead><tr><th>Description</th><th style="width:115px;text-align:right">Amount (₹)</th></tr></thead><tbody id="pb-b3"></tbody><tfoot><tr><td style="text-align:right">Subtotal — Electricity</td><td id="pb-f3">₹0</td></tr></tfoot></table>
+  </div>
+  <div class="psec">
+    <div class="psec-hd">4 — Other Expenses <em id="pb-t4"></em></div>
+    <table class="ptbl"><thead><tr><th>Description</th><th style="width:115px;text-align:right">Amount (₹)</th></tr></thead><tbody id="pb-b4"></tbody><tfoot><tr><td style="text-align:right">Subtotal — Other</td><td id="pb-f4">₹0</td></tr></tfoot></table>
+  </div>
+  <div class="psec">
+    <div class="psec-hd">5 — Trims / Materials <em id="pb-t5"></em></div>
+    <table class="ptbl"><thead><tr><th>Item</th><th style="width:48px;text-align:right">Qty</th><th style="width:88px;text-align:right">Rate (₹)</th><th style="width:88px;text-align:right">Amount (₹)</th></tr></thead><tbody id="pb-b5"></tbody><tfoot><tr><td colspan="3" style="text-align:right">Subtotal — Trims</td><td id="pb-f5">₹0</td></tr></tfoot></table>
+  </div>
+  <div class="psum">
+    <div class="psum-hd">Grand Summary — Monthly Cost Statement</div>
+    <div class="psum-salary-grid">
+      <div class="psum-salary-cell"><div class="sl">Cutting Salary</div><div class="sv" style="color:#3b6fd4" id="pb-sc-cut">₹0</div></div>
+      <div class="psum-salary-cell"><div class="sl">Admin Salary</div><div class="sv" style="color:#8b5cf6" id="pb-sc-adm">₹0</div></div>
+      <div class="psum-salary-cell"><div class="sl">Stitching Salary</div><div class="sv" style="color:#b8620a" id="pb-sc-stc">₹0</div></div>
+      <div class="psum-salary-cell"><div class="sl">Packing Salary</div><div class="sv" style="color:#1a7a4a" id="pb-sc-pak">₹0</div></div>
+    </div>
+    <div class="psum-grid">
+      <div class="psum-cell"><div class="sl">Total Salary</div><div class="sv" id="pb-s1">₹0</div></div>
+      <div class="psum-cell"><div class="sl">Rent</div><div class="sv" id="pb-s2">₹0</div></div>
+      <div class="psum-cell"><div class="sl">Electricity</div><div class="sv" id="pb-s3">₹0</div></div>
+      <div class="psum-cell last-row"><div class="sl">Other</div><div class="sv" id="pb-s4">₹0</div></div>
+      <div class="psum-cell last-row"><div class="sl">Trims</div><div class="sv" id="pb-s5">₹0</div></div>
+      <div class="psum-cell last-row" style="background:#fff8e6"><div class="sl">Total Cost</div><div class="sv" id="pb-sTotal" style="color:#b8620a;font-size:13px">₹0</div></div>
+    </div>
+    <div class="pcpp">
+      <div><div class="pcpp-label">Cost Per Piece (Total ÷ Actual Pieces)</div><div class="pcpp-val" id="pb-cpp">—</div></div>
+      <div class="pcpp-right">
+        <div class="pcpp-label">Target / Actual Pieces</div><div class="pcpp-pcs" id="pb-pcs">—</div>
+        <div class="pcpp-label" style="margin-top:5px">Total Monthly Cost</div><div class="pcpp-total" id="pb-total2">₹0</div>
+      </div>
+    </div>
+  </div>
+  <div class="ppl even" id="pb-pl-box">
+    <div class="ppl-hd"><span class="ppl-badge" id="pb-pl-badge">Production Analysis</span><span class="ppl-big" id="pb-pl-big">—</span></div>
+    <div class="ppl-row">
+      <div class="ppl-item"><div class="dl">Target Pieces</div><div class="dv" id="pb-pl-target">—</div></div>
+      <div class="ppl-item"><div class="dl">Actual Pieces</div><div class="dv" id="pb-pl-actual">—</div></div>
+      <div class="ppl-item"><div class="dl">Difference</div><div class="dv" id="pb-pl-diff">—</div></div>
+      <div class="ppl-item"><div class="dl">Rate / Piece</div><div class="dv" id="pb-pl-rate">—</div></div>
+      <div class="ppl-item"><div class="dl">Target Revenue</div><div class="dv" id="pb-pl-trev">—</div></div>
+      <div class="ppl-item"><div class="dl">Actual Revenue</div><div class="dv" id="pb-pl-arev">—</div></div>
+      <div class="ppl-item"><div class="dl">Total Cost</div><div class="dv" id="pb-pl-cost">—</div></div>
+      <div class="ppl-item"><div class="dl">Net Profit / Loss</div><div class="dv" id="pb-pl-net" style="font-size:12px;font-weight:700">—</div></div>
+    </div>
+  </div>
+  <div class="pfooter">
+    <div><div style="color:#555;font-size:8px">Svvar Lifestyle Pvt Ltd &nbsp;|&nbsp; 100 Stitching Machines</div><div style="margin-top:2px" id="pb-footer-date"></div></div>
+    <div class="psigs"><div class="psig">Prepared By</div><div class="psig">Checked By</div><div class="psig">Authorized By</div></div>
+  </div>
+</div>
+</div>
+
+<script>
+const inr = n => '₹' + Math.round(n).toLocaleString('en-IN');
+const num = id => parseFloat(document.getElementById(id)?.value)||0;
+const LS_KEY = 'svvar_months_v1';
+let isDirty = false;
+
+/* ===== STORAGE ===== */
+function loadAllMonths(){ try{ return JSON.parse(localStorage.getItem(LS_KEY)||'[]'); }catch(e){ return []; } }
+function saveAllMonths(arr){ localStorage.setItem(LS_KEY, JSON.stringify(arr)); }
+
+/* ===== TOAST ===== */
+function showToast(msg){ const t=document.getElementById('toast'); t.textContent=msg; t.classList.add('show'); setTimeout(()=>t.classList.remove('show'),2500); }
+
+/* ===== TABS ===== */
+let currentTab = 'entry'; // 'entry' | 'history' | month_id
+
+function renderTabs(){
+  const bar = document.getElementById('tabsBar');
+  const addBtn = bar.querySelector('.tab-add');
+  // remove old tabs
+  [...bar.querySelectorAll('.tab-btn')].forEach(b=>b.remove());
+
+  // Entry tab
+  const entryTab = makeTab('entry', '✏ New Entry', false);
+  bar.insertBefore(entryTab, addBtn);
+
+  // History tab
+  const histTab = makeTab('history', '📋 All Months', false);
+  bar.insertBefore(histTab, addBtn);
+
+  // Saved month tabs
+  const months = loadAllMonths();
+  months.forEach(m => {
+    const label = (m.monthName||'Unnamed')+' '+(m.lotNo||'');
+    const tab = makeTab(m.id, label.trim(), true);
+    bar.insertBefore(tab, addBtn);
+  });
+
+  // Set active
+  [...bar.querySelectorAll('.tab-btn')].forEach(b=>{
+    b.classList.toggle('active', b.dataset.id===currentTab);
+  });
+}
+
+function makeTab(id, label, closeable){
+  const btn = document.createElement('button');
+  btn.className = 'tab-btn';
+  btn.dataset.id = id;
+  btn.onclick = () => switchTab(id);
+  const span = document.createElement('span');
+  span.textContent = label;
+  btn.appendChild(span);
+  if(closeable){
+    const x = document.createElement('span');
+    x.className = 'tab-close';
+    x.textContent = '×';
+    x.title = 'Delete this month';
+    x.onclick = (e) => { e.stopPropagation(); deleteMonth(id); };
+    btn.appendChild(x);
+  }
+  return btn;
+}
+
+function switchTab(id){
+  currentTab = id;
+  renderTabs();
+  const entryMain = document.getElementById('entryMain');
+  const histMain = document.getElementById('historyMain');
+  if(id==='entry'){
+    entryMain.style.display='';
+    histMain.style.display='none';
+  } else if(id==='history'){
+    entryMain.style.display='none';
+    histMain.style.display='';
+    renderHistory();
+  } else {
+    // load saved month view
+    entryMain.style.display='none';
+    histMain.style.display='none';
+    showSavedMonth(id);
+  }
+}
+
+function addNewMonth(){
+  if(isDirty){
+    if(!confirm('You have unsaved changes on the current entry. Switch anyway?')) return;
+  }
+  clearForm();
+  currentTab = 'entry';
+  isDirty = false;
+  renderTabs();
+  document.getElementById('entryMain').style.display='';
+  document.getElementById('historyMain').style.display='none';
+  removeSavedView();
+}
+
+/* ===== SAVED MONTH VIEW ===== */
+function showSavedMonth(id){
+  removeSavedView();
+  const months = loadAllMonths();
+  const m = months.find(x=>x.id===id);
+  if(!m) return;
+
+  const div = document.createElement('main');
+  div.id = 'savedView';
+  div.style.cssText = 'max-width:980px;margin:0 auto;padding:20px 36px 80px';
+  div.innerHTML = buildSavedHTML(m);
+  document.getElementById('screenUI').appendChild(div);
+}
+
+function removeSavedView(){
+  const el = document.getElementById('savedView');
+  if(el) el.remove();
+}
+
+function buildSavedHTML(m){
+  const grand = m.totalCost||0;
+  const actual = m.actualPcs||0;
+  const target = m.targetPcs||0;
+  const rate = m.ratePerPcs||0;
+  const cpp = actual>0?(grand/actual).toFixed(2):null;
+  const actualRev = actual*rate;
+  const netPL = actualRev - grand;
+  const plClass = netPL>0?'profit':netPL<0?'loss':'even';
+  const plLabel = netPL>0?'PROFIT':netPL<0?'LOSS':'BREAK EVEN';
+
+  let salHTML = '';
+  [['cut','Cutting','#3b6fd4'],['adm','Admin','#8b5cf6'],['stc','Stitching','#b8620a'],['pak','Packing','#1a7a4a']].forEach(([d,name,col])=>{
+    const rows = (m.salary[d]||[]).map(r=>`<tr><td>${r.role}</td><td style="text-align:right">${r.count}</td><td style="text-align:right">${inr(r.rate)}</td><td style="text-align:right">${inr(r.count*r.rate)}</td></tr>`).join('');
+    salHTML+=`<div style="margin-bottom:8px"><div style="display:flex;align-items:center;gap:6px;padding:5px 0;border-bottom:1px solid var(--border);margin-bottom:4px"><div style="width:8px;height:8px;border-radius:50%;background:${col};flex-shrink:0"></div><span style="font-family:Syne,sans-serif;font-weight:600;font-size:12px">${name} Staff</span><span style="margin-left:auto;font-size:11px;color:var(--muted)">${inr(m.deptTotals[d]||0)}</span></div><table class="cost-table"><thead><tr><th>Name/Role</th><th>Count</th><th>Per Person</th><th>Amount</th></tr></thead><tbody>${rows}</tbody></table></div>`;
+  });
+
+  let simpleRow = (arr) => (arr||[]).map(r=>`<tr><td>${r.desc}</td><td style="text-align:right">${inr(r.amt)}</td></tr>`).join('');
+  let trimsRow = (arr) => (arr||[]).map(r=>`<tr><td>${r.name}</td><td style="text-align:right">${r.qty}</td><td style="text-align:right">${inr(r.rate)}</td><td style="text-align:right">${inr(r.qty*r.rate)}</td></tr>`).join('');
+
+  return `
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;flex-wrap:wrap;gap:8px">
+    <div><div style="font-family:Syne,sans-serif;font-size:16px;font-weight:700">${m.monthName||'—'} ${m.lotNo?'/ '+m.lotNo:''}</div><div style="font-size:11px;color:var(--muted)">Saved report — read only</div></div>
+    <div style="display:flex;gap:8px">
+      <button class="btn-print" onclick="loadAndPrint('${m.id}')">⎙ Print This Bill</button>
+    </div>
+  </div>
+  <div class="cost-section"><div class="sec-header" style="cursor:default;pointer-events:none"><div class="sec-num">1</div><span class="sec-title">Staff Salary</span><span class="sec-total">₹<strong>${Math.round(m.totalSalary||0).toLocaleString('en-IN')}</strong></span></div><div class="sec-body sec-inner-pad">${salHTML}</div></div>
+  <div class="cost-section"><div class="sec-header" style="cursor:default;pointer-events:none"><div class="sec-num">2</div><span class="sec-title">Rent</span><span class="sec-total">₹<strong>${Math.round(m.t2||0).toLocaleString('en-IN')}</strong></span></div><div class="sec-body sec-inner-pad"><table class="cost-table"><thead><tr><th>Description</th><th>Amount</th></tr></thead><tbody>${simpleRow(m.rent)}</tbody></table></div></div>
+  <div class="cost-section"><div class="sec-header" style="cursor:default;pointer-events:none"><div class="sec-num">3</div><span class="sec-title">Electricity</span><span class="sec-total">₹<strong>${Math.round(m.t3||0).toLocaleString('en-IN')}</strong></span></div><div class="sec-body sec-inner-pad"><table class="cost-table"><thead><tr><th>Description</th><th>Amount</th></tr></thead><tbody>${simpleRow(m.elec)}</tbody></table></div></div>
+  <div class="cost-section"><div class="sec-header" style="cursor:default;pointer-events:none"><div class="sec-num">4</div><span class="sec-title">Other Expenses</span><span class="sec-total">₹<strong>${Math.round(m.t4||0).toLocaleString('en-IN')}</strong></span></div><div class="sec-body sec-inner-pad"><table class="cost-table"><thead><tr><th>Description</th><th>Amount</th></tr></thead><tbody>${simpleRow(m.other)}</tbody></table></div></div>
+  <div class="cost-section"><div class="sec-header" style="cursor:default;pointer-events:none"><div class="sec-num">5</div><span class="sec-title">Trims / Materials</span><span class="sec-total">₹<strong>${Math.round(m.t5||0).toLocaleString('en-IN')}</strong></span></div><div class="sec-body sec-inner-pad"><table class="cost-table"><thead><tr><th>Item</th><th>Qty</th><th>Rate</th><th>Amount</th></tr></thead><tbody>${trimsRow(m.trims)}</tbody></table></div></div>
+  <div class="summary-wrap">
+    <h2>Summary</h2>
+    <div class="salary-dept-grid">
+      <div class="sdept-card" style="border-color:#3b6fd4"><div class="label">Cutting</div><div class="value" style="color:#3b6fd4">${inr(m.deptTotals.cut||0)}</div></div>
+      <div class="sdept-card" style="border-color:#8b5cf6"><div class="label">Admin</div><div class="value" style="color:#8b5cf6">${inr(m.deptTotals.adm||0)}</div></div>
+      <div class="sdept-card" style="border-color:#b8620a"><div class="label">Stitching</div><div class="value" style="color:#b8620a">${inr(m.deptTotals.stc||0)}</div></div>
+      <div class="sdept-card" style="border-color:#1a7a4a"><div class="label">Packing</div><div class="value" style="color:#1a7a4a">${inr(m.deptTotals.pak||0)}</div></div>
+    </div>
+    <div class="sum-grid" style="margin-bottom:12px">
+      <div class="sum-card"><div class="label">Total Salary</div><div class="value">${inr(m.totalSalary||0)}</div></div>
+      <div class="sum-card"><div class="label">Rent</div><div class="value">${inr(m.t2||0)}</div></div>
+      <div class="sum-card"><div class="label">Electricity</div><div class="value">${inr(m.t3||0)}</div></div>
+      <div class="sum-card"><div class="label">Other</div><div class="value">${inr(m.t4||0)}</div></div>
+      <div class="sum-card"><div class="label">Trims</div><div class="value">${inr(m.t5||0)}</div></div>
+      <div class="sum-card" style="border-color:rgba(184,98,10,0.35)"><div class="label">Total Cost</div><div class="value" style="color:var(--accent)">${inr(grand)}</div></div>
+    </div>
+    <div class="cpp-card" style="margin-bottom:12px">
+      <div><div class="flabel">Cost Per Piece</div><div class="cpp-value">${cpp?'₹'+cpp:'—'}</div></div>
+      <div style="text-align:right"><div class="flabel">Actual Pieces</div><div class="total-value">${actual?actual.toLocaleString('en-IN')+' pcs':'—'}</div></div>
+    </div>
+    ${rate>0&&actual>0&&target>0?`<div class="pl-full ${plClass}"><div class="pl-badge">${plLabel}</div><div class="pl-big">${netPL>=0?'NET PROFIT: ':'NET LOSS: '}${inr(Math.abs(netPL))}</div><div class="pl-detail"><div class="pl-detail-item"><div class="dl">Target Pieces</div><div class="dv">${target.toLocaleString('en-IN')} pcs</div></div><div class="pl-detail-item"><div class="dl">Actual Pieces</div><div class="dv">${actual.toLocaleString('en-IN')} pcs</div></div><div class="pl-detail-item"><div class="dl">Target Revenue</div><div class="dv">${inr(target*rate)}</div></div><div class="pl-detail-item"><div class="dl">Actual Revenue</div><div class="dv">${inr(actualRev)}</div></div></div></div>`:''}
+  </div>`;
+}
+
+/* ===== HISTORY TABLE ===== */
+function renderHistory(){
+  const months = loadAllMonths();
+  const body = document.getElementById('historyBody');
+  const none = document.getElementById('noHistory');
+  body.innerHTML='';
+  if(!months.length){ none.style.display=''; return; }
+  none.style.display='none';
+  months.forEach(m=>{
+    const grand=m.totalCost||0, actual=m.actualPcs||0, target=m.targetPcs||0, rate=m.ratePerPcs||0;
+    const cpp=actual>0?(grand/actual).toFixed(2):null;
+    const actualRev=actual*rate, netPL=actualRev-grand;
+    const plClass=rate>0&&actual>0?(netPL>0?'profit':netPL<0?'loss':'even'):'even';
+    const plLabel=rate>0&&actual>0?(netPL>0?'PROFIT':netPL<0?'LOSS':'EVEN'):'—';
+    const tr=document.createElement('tr');
+    tr.innerHTML=`<td><div class="ht-month">${m.monthName||'—'}</div></td>
+    <td><div class="ht-lot">${m.lotNo||'—'}</div></td>
+    <td>${inr(m.totalSalary||0)}</td>
+    <td><strong style="color:var(--accent)">${inr(grand)}</strong></td>
+    <td>${target?target.toLocaleString('en-IN'):'—'}</td>
+    <td>${actual?actual.toLocaleString('en-IN'):'—'}</td>
+    <td>${cpp?'₹'+cpp:'—'}</td>
+    <td><span class="pl-pill ${plClass}">${plLabel}</span></td>
+    <td><div class="history-actions">
+      <button class="hbtn" onclick="switchTab('${m.id}')">View</button>
+      <button class="hbtn" onclick="loadAndPrint('${m.id}')">Print</button>
+      <button class="hbtn del" onclick="deleteMonth('${m.id}')">Delete</button>
+    </div></td>`;
+    body.appendChild(tr);
+  });
+}
+
+function deleteMonth(id){
+  if(!confirm('Delete this saved month? Cannot be undone.')) return;
+  let months=loadAllMonths();
+  months=months.filter(m=>m.id!==id);
+  saveAllMonths(months);
+  if(currentTab===id) currentTab='history';
+  removeSavedView();
+  renderTabs();
+  if(currentTab==='history') renderHistory();
+  showToast('Month deleted.');
+}
+
+/* ===== SAVE CURRENT MONTH ===== */
+function saveCurrentMonth(){
+  const monthName = document.getElementById('monthName').value.trim();
+  if(!monthName){ alert('Please enter a Month name before saving.'); return; }
+
+  const salary={};
+  const deptTotals={};
+  ['cut','adm','stc','pak'].forEach(d=>{
+    const rows=[];
+    document.getElementById('b-'+d).querySelectorAll('tr').forEach(tr=>{
+      const ins=[...tr.querySelectorAll('input')];
+      rows.push({role:ins[0]?.value||'',count:parseFloat(ins[1]?.value)||0,rate:parseFloat(ins[2]?.value)||0});
+    });
+    salary[d]=rows;
+    deptTotals[d]=rows.reduce((s,r)=>s+r.count*r.rate,0);
+  });
+
+  const getSimple = (sec) => {
+    const rows=[];
+    document.getElementById('b'+sec).querySelectorAll('tr').forEach(tr=>{
+      const ins=[...tr.querySelectorAll('input')];
+      rows.push({desc:ins[0]?.value||'',amt:parseFloat(ins[ins.length-1]?.value)||0});
+    });
+    return rows;
+  };
+  const getTrims = () => {
+    const rows=[];
+    document.getElementById('b5').querySelectorAll('tr').forEach(tr=>{
+      const ins=[...tr.querySelectorAll('input')];
+      rows.push({name:ins[0]?.value||'',qty:parseFloat(ins[1]?.value)||0,rate:parseFloat(ins[2]?.value)||0});
+    });
+    return rows;
+  };
+
+  const t2=parseFloat(document.getElementById('t2').textContent.replace(/,/g,''))||0;
+  const t3=parseFloat(document.getElementById('t3').textContent.replace(/,/g,''))||0;
+  const t4=parseFloat(document.getElementById('t4').textContent.replace(/,/g,''))||0;
+  const t5=parseFloat(document.getElementById('t5').textContent.replace(/,/g,''))||0;
+  const totalSalary=Object.values(deptTotals).reduce((a,b)=>a+b,0);
+  const totalCost=totalSalary+t2+t3+t4+t5;
+
+  const record = {
+    id: 'month_'+Date.now(),
+    savedAt: new Date().toISOString(),
+    monthName, lotNo: document.getElementById('lotNo').value.trim(),
+    salary, deptTotals, rent:getSimple(2), elec:getSimple(3), other:getSimple(4), trims:getTrims(),
+    t2,t3,t4,t5,totalSalary,totalCost,
+    targetPcs:num('targetPcs'), actualPcs:num('actualPcs'), ratePerPcs:num('ratePerPcs')
+  };
+
+  let months=loadAllMonths();
+  // overwrite if same month+lot exists
+  const existing = months.findIndex(m=>m.monthName===monthName&&m.lotNo===record.lotNo);
+  if(existing>=0){
+    if(!confirm(monthName+' already saved. Overwrite?')) return;
+    months[existing]=record;
+  } else {
+    months.push(record);
+  }
+  saveAllMonths(months);
+  isDirty=false;
+  renderTabs();
+  showToast('✓ '+monthName+' saved!');
+}
+
+/* ===== PRINT (from saved data) ===== */
+function loadAndPrint(id){
+  const m = loadAllMonths().find(x=>x.id===id);
+  if(!m) return;
+  buildPrintFromRecord(m);
+  window.print();
+}
+
+function buildPrintFromRecord(m){
+  const now=new Date();
+  document.getElementById('pb-generated').textContent='Printed: '+now.toLocaleDateString('en-IN',{day:'2-digit',month:'long',year:'numeric'})+' at '+now.toLocaleTimeString('en-IN',{hour:'2-digit',minute:'2-digit'});
+  document.getElementById('pb-month').textContent=m.monthName||'—';
+  document.getElementById('pb-lot').textContent=m.lotNo||'—';
+  document.getElementById('pb-footer-date').textContent=now.toLocaleDateString('en-IN',{day:'2-digit',month:'long',year:'numeric'});
+
+  function fillDept(dept){
+    const dst=document.getElementById('pb-b-'+dept); dst.innerHTML='';
+    let t=0;
+    (m.salary[dept]||[]).forEach(r=>{
+      const amt=r.count*r.rate; t+=amt;
+      const tr=document.createElement('tr');
+      tr.innerHTML=`<td>${r.role||'—'}</td><td style="text-align:right">${r.count}</td><td style="text-align:right">${inr(r.rate)}</td><td style="text-align:right">${inr(amt)}</td>`;
+      dst.appendChild(tr);
+    });
+    document.getElementById('pb-ds-'+dept).textContent='— '+inr(t);
+    document.getElementById('pb-sc-'+dept).textContent=inr(t);
+    return t;
+  }
+  const tc=fillDept('cut'),ta=fillDept('adm'),ts=fillDept('stc'),tp=fillDept('pak');
+  const salTotal=tc+ta+ts+tp;
+  document.getElementById('pb-t1').textContent=inr(salTotal);
+  document.getElementById('pb-f1').textContent=inr(salTotal);
+  document.getElementById('pb-s1').textContent=inr(salTotal);
+
+  function fillSimple(sec,arr){
+    const dst=document.getElementById('pb-b'+sec); dst.innerHTML='';
+    let t=0;
+    (arr||[]).forEach(r=>{ t+=r.amt; const tr=document.createElement('tr'); tr.innerHTML=`<td>${r.desc||'—'}</td><td style="text-align:right">${inr(r.amt)}</td>`; dst.appendChild(tr); });
+    document.getElementById('pb-t'+sec).textContent=inr(t);
+    document.getElementById('pb-f'+sec).textContent=inr(t);
+    document.getElementById('pb-s'+sec).textContent=inr(t);
+    return t;
+  }
+  const t2=fillSimple(2,m.rent), t3=fillSimple(3,m.elec), t4=fillSimple(4,m.other);
+  const dst5=document.getElementById('pb-b5'); dst5.innerHTML=''; let t5=0;
+  (m.trims||[]).forEach(r=>{ const amt=r.qty*r.rate; t5+=amt; const tr=document.createElement('tr'); tr.innerHTML=`<td>${r.name||'—'}</td><td style="text-align:right">${r.qty}</td><td style="text-align:right">${inr(r.rate)}</td><td style="text-align:right">${inr(amt)}</td>`; dst5.appendChild(tr); });
+  document.getElementById('pb-t5').textContent=inr(t5); document.getElementById('pb-f5').textContent=inr(t5); document.getElementById('pb-s5').textContent=inr(t5);
+
+  const grand=salTotal+t2+t3+t4+t5;
+  document.getElementById('pb-sTotal').textContent=inr(grand);
+  document.getElementById('pb-total2').textContent=inr(grand);
+
+  const actual=m.actualPcs||0, target=m.targetPcs||0, rate=m.ratePerPcs||0;
+  document.getElementById('pb-pcs').textContent=(target?target.toLocaleString('en-IN')+' target / ':'')+( actual?actual.toLocaleString('en-IN')+' actual':'—');
+  document.getElementById('pb-cpp').textContent=actual>0?'₹'+(grand/actual).toFixed(2):'—';
+
+  const box=document.getElementById('pb-pl-box');
+  document.getElementById('pb-pl-target').textContent=target?target.toLocaleString('en-IN')+' pcs':'—';
+  document.getElementById('pb-pl-actual').textContent=actual?actual.toLocaleString('en-IN')+' pcs':'—';
+  document.getElementById('pb-pl-rate').textContent=rate?inr(rate)+'/pc':'—';
+  if(target>0&&actual>0&&rate>0){
+    const diff=actual-target, actualRev=actual*rate, targetRev=target*rate, netPL=actualRev-grand;
+    document.getElementById('pb-pl-diff').textContent=(diff>=0?'+':'')+diff.toLocaleString('en-IN')+' pcs';
+    document.getElementById('pb-pl-trev').textContent=inr(targetRev);
+    document.getElementById('pb-pl-arev').textContent=inr(actualRev);
+    document.getElementById('pb-pl-cost').textContent=inr(grand);
+    document.getElementById('pb-pl-net').textContent=(netPL>=0?'PROFIT: ':'LOSS: ')+inr(Math.abs(netPL));
+    document.getElementById('pb-pl-big').textContent=(netPL>=0?'NET PROFIT: ':'NET LOSS: ')+inr(Math.abs(netPL));
+    if(netPL>0){box.className='ppl profit';document.getElementById('pb-pl-badge').textContent='PROFIT';}
+    else if(netPL<0){box.className='ppl loss';document.getElementById('pb-pl-badge').textContent='LOSS';}
+    else{box.className='ppl even';document.getElementById('pb-pl-badge').textContent='BREAK EVEN';}
+  } else {
+    ['pb-pl-diff','pb-pl-trev','pb-pl-arev','pb-pl-net','pb-pl-big'].forEach(id=>document.getElementById(id).textContent='—');
+    document.getElementById('pb-pl-cost').textContent=inr(grand);
+    box.className='ppl even';
+    document.getElementById('pb-pl-badge').textContent='No Rate Data';
+  }
+}
+
+function doPrint(){
+  // Build print from current form state
+  const now=new Date();
+  document.getElementById('pb-generated').textContent='Printed: '+now.toLocaleDateString('en-IN',{day:'2-digit',month:'long',year:'numeric'})+' at '+now.toLocaleTimeString('en-IN',{hour:'2-digit',minute:'2-digit'});
+  document.getElementById('pb-month').textContent=document.getElementById('monthName').value||'—';
+  document.getElementById('pb-lot').textContent=document.getElementById('lotNo').value||'—';
+  document.getElementById('pb-footer-date').textContent=now.toLocaleDateString('en-IN',{day:'2-digit',month:'long',year:'numeric'});
+
+  function fillDeptFromForm(dept){
+    const dst=document.getElementById('pb-b-'+dept); dst.innerHTML=''; let t=0;
+    document.getElementById('b-'+dept).querySelectorAll('tr').forEach(tr=>{
+      const ins=[...tr.querySelectorAll('input')];
+      const role=ins[0]?.value||'—', cnt=parseFloat(ins[1]?.value)||0, rate=parseFloat(ins[2]?.value)||0, amt=cnt*rate; t+=amt;
+      const dtr=document.createElement('tr');
+      dtr.innerHTML=`<td>${role}</td><td style="text-align:right">${cnt}</td><td style="text-align:right">${inr(rate)}</td><td style="text-align:right">${inr(amt)}</td>`;
+      dst.appendChild(dtr);
+    });
+    document.getElementById('pb-ds-'+dept).textContent='— '+inr(t);
+    document.getElementById('pb-sc-'+dept).textContent=inr(t);
+    return t;
+  }
+  const tc=fillDeptFromForm('cut'),ta=fillDeptFromForm('adm'),ts=fillDeptFromForm('stc'),tp=fillDeptFromForm('pak');
+  const salTotal=tc+ta+ts+tp;
+  document.getElementById('pb-t1').textContent=inr(salTotal);document.getElementById('pb-f1').textContent=inr(salTotal);document.getElementById('pb-s1').textContent=inr(salTotal);
+
+  function fillSimpleForm(sec){
+    const dst=document.getElementById('pb-b'+sec); dst.innerHTML=''; let t=0;
+    document.getElementById('b'+sec).querySelectorAll('tr').forEach(tr=>{
+      const ins=[...tr.querySelectorAll('input')];
+      const desc=ins[0]?.value||'—', amt=parseFloat(ins[ins.length-1]?.value)||0; t+=amt;
+      const dtr=document.createElement('tr'); dtr.innerHTML=`<td>${desc}</td><td style="text-align:right">${inr(amt)}</td>`; dst.appendChild(dtr);
+    });
+    document.getElementById('pb-t'+sec).textContent=inr(t);document.getElementById('pb-f'+sec).textContent=inr(t);document.getElementById('pb-s'+sec).textContent=inr(t);
+    return t;
+  }
+  const t2=fillSimpleForm(2),t3=fillSimpleForm(3),t4=fillSimpleForm(4);
+  const dst5=document.getElementById('pb-b5'); dst5.innerHTML=''; let t5=0;
+  document.getElementById('b5').querySelectorAll('tr').forEach(tr=>{
+    const ins=[...tr.querySelectorAll('input')];
+    const name=ins[0]?.value||'—', qty=parseFloat(ins[1]?.value)||0, rate=parseFloat(ins[2]?.value)||0, amt=qty*rate; t5+=amt;
+    const dtr=document.createElement('tr'); dtr.innerHTML=`<td>${name}</td><td style="text-align:right">${qty}</td><td style="text-align:right">${inr(rate)}</td><td style="text-align:right">${inr(amt)}</td>`; dst5.appendChild(dtr);
+  });
+  document.getElementById('pb-t5').textContent=inr(t5);document.getElementById('pb-f5').textContent=inr(t5);document.getElementById('pb-s5').textContent=inr(t5);
+
+  const grand=salTotal+t2+t3+t4+t5;
+  document.getElementById('pb-sTotal').textContent=inr(grand);document.getElementById('pb-total2').textContent=inr(grand);
+  const actual=num('actualPcs'),target=num('targetPcs'),rate=num('ratePerPcs');
+  document.getElementById('pb-pcs').textContent=(target?target.toLocaleString('en-IN')+' target / ':'')+( actual?actual.toLocaleString('en-IN')+' actual':'—');
+  document.getElementById('pb-cpp').textContent=actual>0?'₹'+(grand/actual).toFixed(2):'—';
+  const box=document.getElementById('pb-pl-box');
+  document.getElementById('pb-pl-target').textContent=target?target.toLocaleString('en-IN')+' pcs':'—';
+  document.getElementById('pb-pl-actual').textContent=actual?actual.toLocaleString('en-IN')+' pcs':'—';
+  document.getElementById('pb-pl-rate').textContent=rate?inr(rate)+'/pc':'—';
+  if(target>0&&actual>0&&rate>0){
+    const diff=actual-target,actualRev=actual*rate,targetRev=target*rate,netPL=actualRev-grand;
+    document.getElementById('pb-pl-diff').textContent=(diff>=0?'+':'')+diff.toLocaleString('en-IN')+' pcs';
+    document.getElementById('pb-pl-trev').textContent=inr(targetRev);
+    document.getElementById('pb-pl-arev').textContent=inr(actualRev);
+    document.getElementById('pb-pl-cost').textContent=inr(grand);
+    document.getElementById('pb-pl-net').textContent=(netPL>=0?'PROFIT: ':'LOSS: ')+inr(Math.abs(netPL));
+    document.getElementById('pb-pl-big').textContent=(netPL>=0?'NET PROFIT: ':'NET LOSS: ')+inr(Math.abs(netPL));
+    if(netPL>0){box.className='ppl profit';document.getElementById('pb-pl-badge').textContent='PROFIT';}
+    else if(netPL<0){box.className='ppl loss';document.getElementById('pb-pl-badge').textContent='LOSS';}
+    else{box.className='ppl even';document.getElementById('pb-pl-badge').textContent='BREAK EVEN';}
+  } else {
+    ['pb-pl-diff','pb-pl-trev','pb-pl-arev','pb-pl-net','pb-pl-big'].forEach(id=>document.getElementById(id).textContent='—');
+    document.getElementById('pb-pl-cost').textContent=inr(grand);
+    box.className='ppl even';document.getElementById('pb-pl-badge').textContent='No Rate Data';
+  }
+  window.print();
+}
+
+/* ===== FORM LOGIC ===== */
+function markDirty(){ isDirty=true; }
+
+function toggle(hdr){
+  const b=hdr.nextElementSibling, ch=hdr.querySelector('.chevron');
+  const open=b.style.display!=='none';
+  b.style.display=open?'none':'';
+  ch.style.transform=open?'rotate(-90deg)':'';
+}
+
+function addSalRow(dept){
+  const tbody=document.getElementById('b-'+dept);
+  const tr=document.createElement('tr');
+  tr.innerHTML=`<td><input class="tbl-input" placeholder="e.g. Supervisor" oninput="calcSalDept('${dept}');markDirty()"></td>
+  <td><input class="tbl-input num" type="number" value="1" min="1" oninput="calcSalDept('${dept}');markDirty()"></td>
+  <td><input class="tbl-input num" type="number" value="0" min="0" oninput="calcSalDept('${dept}');markDirty()"></td>
+  <td class="amt-cell">₹0</td>
+  <td><button class="del-btn" onclick="this.closest('tr').remove();calcSalDept('${dept}')">×</button></td>`;
+  tbody.appendChild(tr);
+}
+
+function calcSalDept(dept){
+  const tbody=document.getElementById('b-'+dept);
+  let total=0;
+  tbody.querySelectorAll('tr').forEach(tr=>{
+    const ns=[...tr.querySelectorAll('input.num')].map(i=>parseFloat(i.value)||0);
+    const v=ns.length>=2?ns[0]*ns[1]:0;
+    const amt=tr.querySelector('.amt-cell');
+    if(amt) amt.textContent=inr(v);
+    total+=v;
+  });
+  document.getElementById('ds-'+dept).textContent=Math.round(total).toLocaleString('en-IN');
+  document.getElementById('sc-'+dept).textContent=inr(total);
+  const grand=['cut','adm','stc','pak'].reduce((s,d)=>s+(parseFloat((document.getElementById('ds-'+d)?.textContent||'').replace(/,/g,''))||0),0);
+  document.getElementById('t1').textContent=Math.round(grand).toLocaleString('en-IN');
+  recalc();
+}
+
+function addSimpleRow(sec){
+  const tbody=document.getElementById('b'+sec);
+  const tr=document.createElement('tr');
+  tr.innerHTML=`<td colspan="2"><input class="tbl-input" placeholder="Description" oninput="calcSimple(${sec});markDirty()"></td>
+  <td><input class="tbl-input num" type="number" value="0" min="0" oninput="calcSimple(${sec});markDirty()"></td>
+  <td><button class="del-btn" onclick="this.closest('tr').remove();calcSimple(${sec})">×</button></td>`;
+  tbody.appendChild(tr);
+}
+
+function calcSimple(sec){
+  const tbody=document.getElementById('b'+sec);
+  let total=0;
+  tbody.querySelectorAll('input.num').forEach(i=>total+=parseFloat(i.value)||0);
+  document.getElementById('t'+sec).textContent=Math.round(total).toLocaleString('en-IN');
+  recalc();
+}
+
+function addTrimsRow(){
+  const tbody=document.getElementById('b5');
+  const tr=document.createElement('tr');
+  tr.innerHTML=`<td><input class="tbl-input" placeholder="e.g. Thread" oninput="markDirty()"></td>
+  <td><input class="tbl-input num" type="number" value="1" min="0" oninput="calcTrims();markDirty()"></td>
+  <td><input class="tbl-input num" type="number" value="0" min="0" oninput="calcTrims();markDirty()"></td>
+  <td class="amt-cell">₹0</td>
+  <td><button class="del-btn" onclick="this.closest('tr').remove();calcTrims()">×</button></td>`;
+  tbody.appendChild(tr);
+}
+
+function calcTrims(){
+  const tbody=document.getElementById('b5');
+  let total=0;
+  tbody.querySelectorAll('tr').forEach(tr=>{
+    const ns=[...tr.querySelectorAll('input.num')].map(i=>parseFloat(i.value)||0);
+    const v=ns.length>=2?ns[0]*ns[1]:0;
+    const amt=tr.querySelector('.amt-cell');
+    if(amt) amt.textContent=inr(v);
+    total+=v;
+  });
+  document.getElementById('t5').textContent=Math.round(total).toLocaleString('en-IN');
+  recalc();
+}
+
+function recalc(){
+  const salTotal=['cut','adm','stc','pak'].reduce((s,d)=>s+(parseFloat((document.getElementById('ds-'+d)?.textContent||'').replace(/,/g,''))||0),0);
+  const t2=parseFloat(document.getElementById('t2').textContent.replace(/,/g,''))||0;
+  const t3=parseFloat(document.getElementById('t3').textContent.replace(/,/g,''))||0;
+  const t4=parseFloat(document.getElementById('t4').textContent.replace(/,/g,''))||0;
+  const t5=parseFloat(document.getElementById('t5').textContent.replace(/,/g,''))||0;
+  const grand=salTotal+t2+t3+t4+t5;
+  document.getElementById('s1').textContent=inr(salTotal);
+  document.getElementById('s2').textContent=inr(t2);
+  document.getElementById('s3').textContent=inr(t3);
+  document.getElementById('s4').textContent=inr(t4);
+  document.getElementById('s5').textContent=inr(t5);
+  document.getElementById('sTotal').textContent=inr(grand);
+  document.getElementById('pld-cost').textContent=inr(grand);
+
+  const actual=num('actualPcs'), target=num('targetPcs'), rate=num('ratePerPcs');
+  document.getElementById('dispPcs').textContent=actual?actual.toLocaleString('en-IN')+' pcs':'—';
+  if(actual>0){
+    const cpp=grand/actual;
+    document.getElementById('cpp').textContent='₹'+cpp.toFixed(2);
+    document.getElementById('cppFormula').textContent=inr(grand)+' ÷ '+actual.toLocaleString('en-IN')+' pcs';
+    document.getElementById('pld-cpp').textContent='₹'+cpp.toFixed(2);
+  } else {
+    document.getElementById('cpp').textContent='—';
+    document.getElementById('cppFormula').textContent='Total Cost ÷ Actual Pieces';
+    document.getElementById('pld-cpp').textContent='—';
+  }
+
+  if(target>0&&actual>0&&rate>0){
+    const targetRev=target*rate, actualRev=actual*rate, diff=actual-target, netPL=actualRev-grand;
+    document.getElementById('pl-diff').textContent=(diff>=0?'+':'')+diff.toLocaleString('en-IN')+' pcs';
+    document.getElementById('pl-revenue').textContent=inr(actualRev);
+    document.getElementById('pl-targetrev').textContent=inr(targetRev);
+    document.getElementById('pld-rev').textContent=inr(actualRev);
+    document.getElementById('pld-lost').textContent=(diff>=0?'+':'')+inr(Math.abs(diff*rate))+(diff>=0?' Gained':' Lost');
+    document.getElementById('plc-diff').className='pl-card '+(diff>=0?'pl-profit':'pl-loss');
+    document.getElementById('pl-diff-sub').textContent=diff>=0?'Above Target ✓':'Below Target ✗';
+    const box=document.getElementById('pl-result-box'),badge=document.getElementById('pl-badge'),big=document.getElementById('pl-big'),desc=document.getElementById('pl-desc');
+    if(netPL>0){box.className='pl-full profit';badge.textContent='PROFIT';big.textContent='NET PROFIT: '+inr(netPL);desc.textContent='Revenue ('+inr(actualRev)+') exceeds total cost ('+inr(grand)+')';}
+    else if(netPL<0){box.className='pl-full loss';badge.textContent='LOSS';big.textContent='NET LOSS: '+inr(Math.abs(netPL));desc.textContent='Total cost ('+inr(grand)+') exceeds revenue ('+inr(actualRev)+')';}
+    else{box.className='pl-full even';badge.textContent='BREAK EVEN';big.textContent='BREAK EVEN: ₹0';desc.textContent='Revenue exactly equals total cost.';}
+  } else {
+    document.getElementById('pl-diff').textContent='—';
+    document.getElementById('pl-revenue').textContent='—';
+    document.getElementById('pl-targetrev').textContent='—';
+    document.getElementById('pld-rev').textContent='—';
+    document.getElementById('pld-lost').textContent='—';
+    document.getElementById('pl-result-box').className='pl-full even';
+    document.getElementById('pl-badge').textContent='Awaiting Data';
+    document.getElementById('pl-big').textContent='—';
+    document.getElementById('pl-desc').textContent='Enter target pieces, actual pieces and selling rate above';
+    ['plc-diff','plc-revenue','plc-targetrev'].forEach(id=>document.getElementById(id).className='pl-card pl-neutral');
+  }
+}
+
+function clearForm(){
+  ['cut','adm','stc','pak'].forEach(d=>{document.getElementById('b-'+d).innerHTML='';calcSalDept(d);});
+  [2,3,4].forEach(s=>{document.getElementById('b'+s).innerHTML='';calcSimple(s);});
+  document.getElementById('b5').innerHTML='';calcTrims();
+  ['actualPcs','targetPcs','ratePerPcs'].forEach(id=>document.getElementById(id).value='');
+  ['monthName','lotNo'].forEach(id=>document.getElementById(id).value='');
+  recalc();
+}
+
+function resetForm(){
+  if(!confirm('Clear the current entry form? This cannot be undone.')) return;
+  clearForm();
+  isDirty=false;
+  showToast('Form cleared.');
+}
+
+// Init
+renderTabs();
+['cut','adm','stc','pak'].forEach(d=>addSalRow(d));
+addSimpleRow(2);addSimpleRow(3);addSimpleRow(4);addTrimsRow();
+</script>
+</body>
+</html>
